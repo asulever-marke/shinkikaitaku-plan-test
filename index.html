@@ -1889,6 +1889,17 @@ fbq('track','PageView');
       </div>
       <style>
   .p3{--navy:#0F2B5B;--light:#40a9e0;--std:#1F6FB2;--full:#C9A54C;--ink:#1F2937;--sub:#4B5563;--line:#E5E7EB;--bg:#F7F8FA}
+  .p3 .p3-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:-24px 0 56px}
+  .p3 .p3-nav a{position:relative;display:flex;flex-direction:column;gap:6px;padding:20px 22px 18px;background:#fff;border:2px solid var(--line);border-top:5px solid var(--nc);border-radius:8px;text-decoration:none;color:#111;transition:box-shadow .15s,transform .15s}
+  .p3 .p3-nav a:hover,.p3 .p3-nav a:focus-visible{box-shadow:0 8px 22px rgba(15,43,91,.14);transform:translateY(-2px);outline:none}
+  .p3 .p3-nav .t{font-weight:700;font-size:17px;color:var(--nc)}
+  .p3 .p3-nav .s{font-size:13px;font-weight:500;color:#3A4352;word-break:keep-all;overflow-wrap:anywhere;min-height:2.9em}
+  .p3 .p3-nav .p{font-weight:700;font-size:28px;line-height:1;color:var(--nc);margin-top:4px}
+  .p3 .p3-nav .p small{font-size:12px;color:#111;margin-left:2px}
+  .p3 .p3-nav .p.txt{font-size:22px}
+  .p3 .p3-nav i{position:absolute;right:18px;bottom:16px;width:30px;height:30px;border-radius:50%;background:var(--nc);color:#fff;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .p3 .grp{scroll-margin-top:96px}
+  @media (max-width:768px){.p3 .p3-nav{grid-template-columns:1fr;gap:10px;margin:-16px 0 40px}.p3 .p3-nav a{display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:2px;padding:14px 52px 14px 16px;border-top-width:2px;border-left:5px solid var(--nc)}.p3 .p3-nav .t{font-size:15px}.p3 .p3-nav .s{grid-column:1;font-size:12px;min-height:0}.p3 .p3-nav .p{grid-column:2;grid-row:1/3;align-self:center;font-size:22px;margin:0}.p3 .p3-nav .p.txt{font-size:17px}.p3 .p3-nav i{right:12px;top:50%;bottom:auto;transform:translateY(-50%);width:26px;height:26px;font-size:13px}.p3 .grp{scroll-margin-top:120px}}
   .p3 .band{background:var(--navy);color:#fff;text-align:center;font-weight:700;font-size:17px;letter-spacing:.04em;padding:14px;border-radius:6px;margin-bottom:32px}
   .p3 .c-light{--c:var(--light)} .p3 .c-std{--c:var(--std)} .p3 .c-full{--c:var(--full)}
   .p3 .price{font-weight:700;color:var(--pc,var(--c));font-size:36px;line-height:1;white-space:nowrap}
@@ -2080,15 +2091,20 @@ fbq('track','PageView');
   @media (max-width:768px){.p3 .grp{margin-bottom:36px}.p3 .grp.gap-l{margin-top:56px}.p3 .pick.n1{grid-template-columns:1fr}.p3 .pick.n2{grid-template-columns:1fr 1fr}}
 </style>
       <div class="p3">
-        <div class="grp">
+        <nav class="p3-nav" aria-label="プランの種類">
+          <a href="#pl-fixed" style="--nc:#0F2B5B"><span class="t">固定報酬型プラン</span><span class="s">月額固定で、<wbr>戦略から<wbr>実行まで<wbr>伴走</span><span class="p">9<small>万円〜/月</small></span><i aria-hidden="true">↓</i></a>
+          <a href="#pl-seika" style="--nc:#5563A8"><span class="t">成果報酬型プラン</span><span class="s">アポ獲得など<wbr>成果に応じて<wbr>お支払い</span><span class="p txt">要相談</span><i aria-hidden="true">↓</i></a>
+          <a href="#pl-dx" style="--nc:#4A5D7A"><span class="t">営業DX支援</span><span class="s">ウェビナー支援・<wbr>AI商談で<wbr>営業をDX</span><span class="p">5<small>万円〜/月</small></span><i aria-hidden="true">↓</i></a>
+        </nav>
+        <div class="grp" id="pl-fixed">
           <div class="band">固定報酬型プラン</div>
           <div class="spread"><div class="pick n3" aria-label="固定報酬型プランを選ぶ"><button style="--c:#40a9e0" aria-pressed="false" data-g="fixed" data-p="light"><span><span class="n">ライト<span class="pl">プラン</span></span><span class="d">営業の実行リソースを<wbr>確保したい方に</span></span><span class="price">9<small>万円/月</small></span></button><button style="--c:#1F6FB2" aria-pressed="true" data-g="fixed" data-p="std"><span><span class="n">スタンダード<span class="pl">プラン</span></span><span class="d">戦略から伴走してほしい方に</span></span><span class="price">18<small>万円/月</small></span></button><button style="--c:#C9A54C" aria-pressed="false" data-g="fixed" data-p="full"><span><span class="n">フル<span class="pl">プラン</span><span class="badge">人気No.1</span></span><span class="d">成果を最大化したい方に</span></span><span class="price">36<small>万円/月</small></span></button></div><div class="detail" id="p3d-fixed" aria-live="polite"></div></div>
         </div>
-        <div class="grp">
+        <div class="grp" id="pl-seika">
           <div class="band">成果報酬型プラン</div>
           <div class="spread"><div class="pick n2" aria-label="成果報酬型プランを選ぶ"><button style="--c:#5563A8" aria-pressed="true" data-g="seika" data-p="seika1"><span><span class="n">成果報酬型アポ獲得プラン</span><span class="d">初期手数料0円・単月OK・録音提出</span></span><span class="price txt">要相談</span></button><button style="--c:#3F4C8C" aria-pressed="false" data-g="seika" data-p="seika2"><span><span class="n">AI営業BPOプラン</span><span class="d">AIと人材を駆使した戦略型支援</span></span><span class="price txt">要相談</span></button></div><div class="detail" id="p3d-seika" aria-live="polite"></div></div>
         </div>
-        <div class="grp gap-l">
+        <div class="grp gap-l" id="pl-dx">
           <div class="band">営業DX支援</div>
           <div class="spread"><div class="pick n2" aria-label="営業DX支援を選ぶ"><button style="--c:#4A5D7A" aria-pressed="true" data-g="dx" data-p="webinar"><span><span class="n">ウェビナー支援</span><span class="d">商談創出・営業資産化</span></span><span class="price">15<small>万円〜/月</small></span></button><button style="--c:#111827;--pc:#4A5D7A" aria-pressed="false" data-g="dx" data-p="ai"><span><span class="n">ゴリラセールスAI商談</span><span class="d">人の代わりにAIが商談</span></span><span class="price">5<small>万円〜/月</small></span></button></div><div class="detail" id="p3d-dx" aria-live="polite"></div></div>
         </div>
@@ -2102,6 +2118,7 @@ fbq('track','PageView');
       
         
       </div>
+    <script>document.querySelectorAll('.p3-nav a').forEach(function(a){a.addEventListener('click',function(e){var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});});});</script>
     </section>
   
 
